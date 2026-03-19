@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DB - Aprende Bases de Datos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .logo { font-size: 3rem; color: #667eea; margin-bottom: 1rem; }
+        .login-container h2 { color: #333; margin-bottom: 2rem; }
+        .input-group { margin-bottom: 1.5rem; }
+        .input-group input {
+            width: 100%; padding: 1rem; border: 2px solid #e1e5e9;
+            border-radius: 10px; font-size: 1rem; transition: all 0.3s;
+        }
+        .input-group input:focus {
+            outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+        .btn {
+            width: 100%; padding: 1.2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; border: none; border-radius: 10px; font-size: 1.1rem;
+            font-weight: 600; cursor: pointer; transition: all 0.3s;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(102,126,234,0.3); }
+        .credentials { margin-top: 1.5rem; color: #666; font-size: 0.95rem; }
+        
+        /* APP */
+        .app-container { display: none; width: 100vw; height: 100vh; overflow: hidden; }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;
+        }
+        .header h1 { font-size: 1.6rem; }
+        .logout-btn {
+            background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3);
+            color: white; padding: 0.6rem 1.2rem; border-radius: 25px; cursor: pointer;
+            transition: all 0.3s;
+        }
+        .logout-btn:hover { background: white; color: #667eea; }
+        
+        .modules-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem; padding: 2rem; height: calc(100vh - 100px); overflow-y: auto;
+        }
+        .module-card {
+            background: white; border-radius: 15px; padding: 1.8rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1); cursor: pointer; transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+        .module-card:hover {
+            transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+        .module-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+        .module-card h3 { color: #333; margin-bottom: 0.8rem; font-size: 1.4rem; }
+        .module-card p { color: #666; line-height: 1.5; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .modules-grid { grid-template-columns: 1fr; padding: 1rem; }
+            .header { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN -->
+    <div class="login-container" id="loginScreen">
+        <div class="logo"> DB</div>
+        <h2>Bienvenido</h2>
+        <div class="input-group">
+            <input type="text" id="username" placeholder=" Usuario" value="estudiante">
+        </div>
+        <div class="input-group">
+            <input type="password" id="password" placeholder=" Contraseña" value="1234">
+        </div>
+        <button class="btn" onclick="login()"> Iniciar Sesión</button>
+        <div class="credentials">
+            <strong>Usuario:</strong> estudiante<br>
+            <strong>Contraseña:</strong> 1234
+        </div>
+    </div>
+
+    <!-- APP PRINCIPAL -->
+    <div class="app-container" id="appScreen">
+        <div class="header">
+            <h1> DB - Aprende Bases de Datos</h1>
+            <button class="logout-btn" onclick="logout()"> Cerrar Sesión</button>
+        </div>
+        
+        <div class="modules-grid" id="modulesScreen">
+            <div class="module-card" onclick="showModule('basics')">
+                <div class="module-icon"></div>
+                <h3>1. ¿Qué son las Bases de Datos?</h3>
+                <p>Conceptos básicos y tipos de bases de datos</p>
+            </div>
+            <div class="module-card" onclick="showModule('models')">
+                <div class="module-icon"></div>
+                <h3>2. Modelos de Datos</h3>
+                <p>Relacional, NoSQL, Jerárquico y más</p>
+            </div>
+            <div class="module-card" onclick="showModule('sql')">
+                <div class="module-icon"></div>
+                <h3>3. Lenguaje SQL</h3>
+                <p>SELECT, INSERT, UPDATE, DELETE</p>
+            </div>
+            <div class="module-card" onclick="showModule('normalization')">
+                <div class="module-icon"></div>
+                <h3>4. Normalización</h3>
+                <p>1NF, 2NF, 3NF explicados</p>
+            </div>
+            <div class="module-card" onclick="showModule('joins')">
+                <div class="module-icon"></div>
+                <h3>5. JOINs y Relaciones</h3>
+                <p>INNER JOIN, LEFT JOIN, claves foráneas</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === FUNCIÓN LOGIN ===
+        function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // Credenciales correctas
+            if (username === 'estudiante' && password === '1234') {
+                // GUARDAR USUARIO EN LOCALSTORAGE
+                localStorage.setItem('loggedUser', username);
+                // MOSTRAR APP
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('appScreen').style.display = 'block';
+                console.log('✅ Login exitoso:', username);
+            } else {
+                // ERROR
+                alert('❌ Error: Usuario o contraseña incorrectos\n\nUsuario: estudiante\nContraseña: 1234');
+                document.getElementById('password').value = '';
+            }
+        }
+
+        // === FUNCIÓN LOGOUT ===
+        function logout() {
+            localStorage.removeItem('loggedUser');
+            document.getElementById('appScreen').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('username').value = 'estudiante';
+            document.getElementById('password').value = '';
+        }
+
+        // === MOSTRAR MÓDULO (placeholder) ===
+        function showModule(module) {
+            alert(`📱 Abriendo módulo: ${module}\n\n✅ `);
+        }
+
+        // === VERIFICAR SI YA ESTÁ LOGUEADO ===
+        window.onload = function() {
+            if (localStorage.getItem('loggedUser')) {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('appScreen').style.display = 'block';
+            }
+        };
+
+        // === ENTER PARA LOGIN ===
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+    </script>
+</body>
+</html>
